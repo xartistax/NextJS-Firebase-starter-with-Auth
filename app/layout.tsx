@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { AuthProvider } from "@/components/providers/auth-provider";
+import { geistMono, geistSans, inter } from "@/lib/constants/site";
+import { siteConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: "PWA App",
-  description: "Best PWA App in the world",
-  applicationName: "PWA App",
+  title: siteConfig.name,
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   manifest: "/manifest.json",
-  themeColor: "#000000",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "PWA App",
+    title: siteConfig.name,
   },
   icons: {
     icon: [
@@ -48,29 +37,31 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "PWA App",
-    description: "Best PWA App in the world",
-    siteName: "PWA App",
-    url: "https://yourdomain.com",
-    images: ["https://yourdomain.com/icons/apple-touch-icon.png"],
+    title: siteConfig.name,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    url: siteConfig.url,
+    images: [`${siteConfig.url}/icons/apple-touch-icon.png`],
   },
   twitter: {
     card: "summary",
-    title: "PWA App",
-    description: "Best PWA App in the world",
-    creator: "@DavidWShadow",
-    images: ["https://yourdomain.com/icons/android-chrome-192x192.png"],
+    title: siteConfig.name,
+    description: siteConfig.description,
+    creator: siteConfig.social.twitter.handle,
+    images: [`${siteConfig.url}/icons/android-chrome-192x192.png`],
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
     <html lang="de" className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

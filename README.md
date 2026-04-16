@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Firebase Starter
 
-## Getting Started
+Minimal, production-ready starter for building apps with:
 
-First, run the development server:
+- Next.js (App Router)
+- TypeScript (strict)
+- TailwindCSS
+- shadcn/ui
+- Firebase (Auth + Firestore)
+- React Hook Form + Zod
+- Onboarding flow (Guest / Host)
+
+---
+
+## 🚀 Features
+
+- 🔐 Google Auth (Firebase)
+- 👤 User Profile (Firestore)
+- 🧠 AuthProvider with real-time sync
+- 🛡️ Route Guards (auth / onboarding / signed-in)
+- 🧾 Form validation (react-hook-form + zod)
+- 🧩 Clean folder structure
+- ⚡ Server-first architecture
+- 🌱 Seed script for demo data
+
+---
+
+## 📦 Tech Stack
+
+- Next.js (App Router)
+- TypeScript (strict)
+- TailwindCSS
+- shadcn/ui
+- Firebase (Auth, Firestore, Admin SDK)
+- React Hook Form
+- Zod
+
+---
+
+## 🧱 Project Structure
+
+app/ components/ ui/ guards/ providers/ lib/ firebase/ config/ types/ scripts/
+
+---
+
+## ⚙️ Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 2. Firebase Setup
+
+Create a Firebase project:
+
+https://console.firebase.google.com
+
+Enable:
+
+- Authentication → Google
+- Firestore Database
+
+---
+
+### 3. Environment Variables
+
+Create: .env.local
+
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+```
+
+---
+
+### 4. Firebase Admin (for scripts)
+
+Place your service account file in project root: serviceAccountKey.json
+
+⚠️ Never commit this file
+
+---
+
+## 🧪 Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌱 Seed Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run seed
+```
 
-## Learn More
+Creates demo host profiles in Firestore.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔐 Auth Flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Google login via Firebase
+- User profile auto-created on first login
+- Auth state synced via AuthProvider
+- Guards handle routing
 
-## Deploy on Vercel
+### Guards
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- AuthGuard → protects authenticated routes
+- OnboardingGuard → controls onboarding flow
+- SignedInGuard → blocks auth pages for logged-in users
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🧾 Forms
+
+- Built with react-hook-form
+- Validated with zod
+- Minimal client state
+- Fully typed
+
+---
